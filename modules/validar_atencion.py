@@ -25,7 +25,16 @@ def validar_atencion(numero_orden, atencion):
         atenciones_validas = ["AVERIA B2B"]
 
     # NUMERO DE ORDEN: EMPIEZA CON 2 Y TIENE 7 DIGITOS
-    elif re.fullmatch(r"2\d{6}", numero):
+    #elif re.fullmatch(r"2\d{6}", numero):
+    #    atenciones_validas = [
+    #        "INSTALACION B2B",
+    #        "POSTVENTA B2B"
+    #    ]
+    # NUMERO DE ORDEN B2B:
+    # - 7 DIGITOS, EMPEZANDO CON 2
+    # - 6 DIGITOS NUMERICOS
+
+    elif re.fullmatch(r"(?:2\d{6}|\d{6})", numero):
         atenciones_validas = [
             "INSTALACION B2B",
             "POSTVENTA B2B"
