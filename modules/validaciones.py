@@ -106,6 +106,7 @@ def ejecutar_validaciones(df_hoy):
     # SI CÓD. WFM ES 1119, ID DE RESERVA ES OBLIGATORIO
     agregar_observacion(
         (df_hoy["CÓD. WFM"] == "1119") &
+        (df_hoy["TIPO DE RED"] == "RED WINET") &
         (df_hoy["ID de RESERVA"] == ""),
         "ID DE RESERVA NO REGISTRADO PARA WFM 1119"
     )
